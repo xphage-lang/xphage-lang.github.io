@@ -1,0 +1,195 @@
+---
+import Base from "../layouts/Base.astro";
+
+const why = [
+  {
+    no: "01",
+    title: "Performance",
+    body: "Four backends from one compiler — C++ transpiler, LLVM, XIL, and an independent XIL native code generator that emits machine code directly, with no LLVM and no C++ compiler in the loop.",
+  },
+  {
+    no: "02",
+    title: "Reliability",
+    body: "Value semantics by default, own / ref / mut_ref at boundaries, deterministic cleanup, bounds-checked containers, and diagnostics that teach: Rust-style errors with spans, help text and --explain.",
+  },
+  {
+    no: "03",
+    title: "Productivity",
+    body: "Closures, pattern matching with probe, generics, threads and channels, graphics and Vulkan bindings, networking with TLS, and a standard library that covers CSV, JSON, crypto and more — in noticeably less code.",
+  },
+];
+
+const eco = [
+  { name: "xforge", href: "https://github.com/xphage-lang/xforge", desc: "The toolchain manager. One command installs the compiler and XPM, switches versions per project, and keeps everything current." },
+  { name: "XPM", href: "https://github.com/xphage-lang/XPM", desc: "The package manager: Cargo-style new, build, add and signed publish, with lockfiles that pin exact commits and SHA-256 checksums." },
+  { name: "Spore", href: "https://xphage-lang.github.io/Spore", desc: "The decentralised registry. No central server holds your code — the index pins and verifies, your repository hosts." },
+  { name: "GitHub Action", href: "https://github.com/xphage-lang/setup-xphage", desc: "uses: xphage-lang/setup-xphage@v1 installs the toolchain in CI with caching, on Linux, macOS and Windows." },
+  { name: "The Book", href: "https://xphage-lang.github.io/book", desc: "The official guide, always tracking the current compiler, with every example verified." },
+  { name: "Docker", href: "https://hub.docker.com/r/aeoncorex/xphage", desc: "docker run aeoncorex/xphage — amd64 and arm64, updated with every release." },
+];
+---
+
+<Base
+  title="XPhage Programming Language"
+  description="XPhage is a programming language for building reliable, efficient software — with a medium learning curve, four backends, and a decentralised package ecosystem. From Silicon to the Stars."
+>
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow"><b>XPhage 0.1.1</b> · From Silicon to the Stars</p>
+          <h1>A language empowering everyone to build <span class="grad">reliable, efficient</span> software</h1>
+          <p class="tag">
+            XPhage pairs native performance and memory safety with a deliberately
+            medium learning curve — ownership without the pain.
+          </p>
+          <div class="actions">
+            <a class="btn grad" href="/install/">Get Started</a>
+            <a class="btn ghost" href="https://xphage-lang.github.io/book">Read the Book</a>
+          </div>
+          <p class="version">
+            Latest release:{" "}
+            <a href="https://github.com/xphage-lang/XPhage/releases/latest">XPhage v0.1.1</a>
+            · <a href="/blog/">Release notes on the blog</a>
+          </p>
+        </div>
+        <div class="codewin" aria-label="XPhage code example">
+          <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>hello.xp</span></div>
+          <pre><code><span class="com">// A program can start with one statement</span>
+<span class="kw">beam</span> <span class="str">"Hello, world!"</span>
+
+<span class="com">// Closures are ordinary values</span>
+<span class="kw">atom</span> double_it = |x: int| x * <span class="num">2</span>
+<span class="kw">beam</span> double_it(<span class="num">21</span>)   <span class="com">// 42</span></code></pre>
+        </div>
+      </div>
+      <div class="stats">
+        <div><p class="n">4</p><p class="l">Compiler backends</p></div>
+        <div><p class="n">5</p><p class="l">Release platforms</p></div>
+        <div><p class="n">Ed25519</p><p class="l">Signed packages</p></div>
+        <div><p class="n">0</p><p class="l">Central servers</p></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Why XPhage</p>
+          <h2>Three commitments, held together</h2>
+        </div>
+        <p class="lead">
+          No compromise on performance, no compromise on memory safety, and a
+          learning curve a working programmer can actually climb.
+        </p>
+      </div>
+      <div class="rows">
+        {why.map((w) => (
+          <div class="row">
+            <p class="no">{w.no}</p>
+            <h3>{w.title}</h3>
+            <p>{w.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="eyebrow">The language</p>
+          <h2>Write less, say more</h2>
+          <p class="lead">
+            Semicolons are optional. A program can start with a single statement,
+            and grow into the tri-modular architecture — <code>.xh</code> logic,
+            <code>.xui</code> interface, <code>.xp0</code> engine — when the project
+            does. Two architectures, intentionally: a gentle on-ramp and a
+            structure that scales.
+          </p>
+          <a class="btn ghost" href="https://xphage-lang.github.io/book">Learn XPhage</a>
+        </div>
+        <div class="codewin" aria-label="Closures example">
+          <div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>closures.xp</span></div>
+          <pre><code><span class="com">// Closures are ordinary values</span>
+<span class="kw">pulse</span> apply(f: <span class="kw">pulse</span>(int) -&gt; int, x: int) -&gt; int {"{"}
+    <span class="kw">return</span> f(x)
+{"}"}
+
+<span class="kw">pulse</span> make_adder(n: int) -&gt; <span class="kw">pulse</span>(int) -&gt; int {"{"}
+    <span class="kw">return</span> |x: int| x + n
+{"}"}
+
+<span class="kw">pulse</span> main() {"{"}
+    atom double_it = |x: int| x * <span class="num">2</span>
+    beam double_it(<span class="num">21</span>)          <span class="com">// 42</span>
+    beam apply(double_it, <span class="num">10</span>)   <span class="com">// 20</span>
+    atom add5 = make_adder(<span class="num">5</span>)
+    beam add5(<span class="num">37</span>)               <span class="com">// 42</span>
+{"}"}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Ecosystem</p>
+          <h2>An ecosystem, not just a compiler</h2>
+        </div>
+        <p class="lead">
+          Everything around the language is built to the same standard — and the
+          package registry is decentralised by design: packages live in their own
+          repositories on any git host, pinned by commit and checksum, signed
+          with Ed25519.
+        </p>
+      </div>
+      <div class="eco">
+        {eco.map((e) => (
+          <a class="item" href={e.href}>
+            <span class="name">{e.name}</span>
+            <span class="desc">{e.desc}</span>
+            <span class="arrow" aria-hidden="true">-&gt;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Install</p>
+          <h2>Get started in one command</h2>
+        </div>
+        <p class="lead">
+          xforge installs the compiler and XPM together, checksum-verified from
+          official releases.
+        </p>
+      </div>
+      <div class="cmd">
+        <span class="prompt">$</span>
+        <code id="install-cmd">curl -sSf https://raw.githubusercontent.com/xphage-lang/xforge/main/scripts/install.sh | sh</code>
+        <button type="button" data-copy="install-cmd">Copy</button>
+      </div>
+      <p style="margin-top:26px"><a class="btn" href="/install/">All install options</a></p>
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll("[data-copy]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        const el = document.getElementById(b.dataset.copy);
+        if (!el) return;
+        await navigator.clipboard.writeText(el.textContent.trim());
+        b.textContent = "Copied";
+        setTimeout(() => (b.textContent = "Copy"), 1600);
+      });
+    });
+  </script>
+</Base>
