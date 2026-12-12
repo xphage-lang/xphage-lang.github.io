@@ -15,7 +15,8 @@
   --mono:"Fira Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
 body{background:var(--bg);color:var(--body);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3,h4{color:var(--text);font-family:var(--sans);line-height:1.15;letter-spacing:-.015em}
 a{color:var(--cyan);text-decoration:none}
@@ -108,7 +109,7 @@ section.alt{background:var(--bg2)}
 .eco .desc{color:var(--muted)}
 .eco .arrow{color:var(--cyan);font-family:var(--mono);text-align:right;transition:transform .15s}
 .eco a.item:hover .arrow{transform:translateX(4px)}
-@media(max-width:700px){.eco a.item{grid-template-columns:1fr 24px}.eco .desc{grid-column:1}}
+@media(max-width:700px){.eco a.item{grid-template-columns:minmax(0,1fr) 24px;row-gap:6px}.eco .name{grid-column:1;grid-row:1;min-width:0}.eco .desc{grid-column:1;grid-row:2;min-width:0}.eco .arrow{grid-column:2;grid-row:1}}
 
 /* Split */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
@@ -150,7 +151,12 @@ h2.sub{font-size:1.6rem;font-weight:700;margin:52px 0 16px}
 .post-list time{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
 .post-list .t{color:var(--text);font-size:1.3rem;font-weight:600}
 .post-list .arrow{color:var(--cyan);font-family:var(--mono);text-align:right}
-@media(max-width:640px){.post-list a{grid-template-columns:1fr 24px}.post-list time{grid-column:1}}
+@media(max-width:640px){
+  .post-list a{grid-template-columns:minmax(0,1fr) 24px;column-gap:16px;row-gap:6px;padding:24px 2px}
+  .post-list time{grid-column:1;grid-row:1}
+  .post-list .t{grid-column:1;grid-row:2;min-width:0;overflow-wrap:break-word}
+  .post-list .arrow{grid-column:2;grid-row:2;align-self:center}
+}
 .post{max-width:740px}
 .post h1{font-size:clamp(2.1rem,4.5vw,3rem);font-weight:700;margin:16px 0 14px}
 .post .meta{font-family:var(--mono);font-size:.88rem;color:var(--muted);padding-bottom:28px;border-bottom:1px solid var(--line-soft);margin-bottom:34px}
