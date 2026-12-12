@@ -21,7 +21,9 @@ Add `src/content/blog/YYYY-MM-DD-slug.md` with front matter, push to
 Engineering, Compiler Internals, Language Design, Ecosystem and
 Tutorials; a category page appears automatically once it has an
 article. Reading time and the table of contents are generated from
-the article itself.
+the article itself. The blog also publishes a machine-readable
+index at `/blog-index.json` and an RSS feed at `/blog/feed.xml`,
+both generated from the same posts.
 
 ## Developing
 
