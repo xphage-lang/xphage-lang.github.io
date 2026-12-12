@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XPhage Programming Language</title>
+<meta name="description" content="XPhage is a programming language for building reliable, efficient software — with a medium learning curve, four backends, and a decentralised package ecosystem. From Silicon to the Stars.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="./"><img src="assets/logo.svg" alt="XPhage logo">XPhage</a>
+  <a href="install.html">Install</a>
+  <a href="https://xphage-lang.github.io/book">Learn</a>
+  <a href="https://xphage-lang.github.io/Spore">Packages</a>
+  <a href="blog/">Blog</a>
+  <span class="spacer"></span>
+  <a href="https://github.com/xphage-lang/XPhage">GitHub</a>
+  <a class="btn" href="install.html">Get Started</a>
+</nav></div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <img src="assets/logo.svg" alt="XPhage logo">
+  <h1>A language empowering everyone<br>to build <span class="grad">reliable, efficient</span> software</h1>
+  <p class="tag">XPhage pairs native performance and memory safety with a
+  deliberately medium learning curve — ownership without the pain.
+  <em>From Silicon to the Stars.</em></p>
+  <div class="actions">
+    <a class="btn" href="install.html">Get Started</a>
+    <a class="btn ghost" href="https://xphage-lang.github.io/book">Read the Book</a>
+  </div>
+  <p class="version">Latest release:
+    <a href="https://github.com/xphage-lang/XPhage/releases/latest">XPhage v0.1.1</a>
+    · <a href="blog/">Release notes on the blog</a></p>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Why XPhage?</h2>
+  <p class="lead">Three commitments, held together: no compromise on
+  performance, no compromise on memory safety, and a learning curve a
+  working programmer can actually climb.</p>
+  <div class="grid">
+    <div class="card"><h3>Performance</h3>
+      <p>Four backends from one compiler — C++ transpiler, LLVM, XIL, and
+      an independent XIL native code generator that emits machine code
+      directly, with no LLVM and no C++ compiler in the loop.</p></div>
+    <div class="card"><h3>Reliability</h3>
+      <p>Value semantics by default, <code>own</code>/<code>ref</code>/<code>mut_ref</code>
+      at boundaries, deterministic cleanup, bounds-checked containers, and
+      diagnostics that teach: Rust-style errors with spans, help text and
+      <code>--explain</code>.</p></div>
+    <div class="card"><h3>Productivity</h3>
+      <p>Closures, pattern matching with <code>probe</code>, generics,
+      threads and channels, graphics and Vulkan bindings, networking with
+      TLS, and a standard library that covers CSV, JSON, crypto and more —
+      in noticeably less code.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap"><div class="split">
+  <div>
+    <h2>Write less, say more</h2>
+    <p class="lead">Semicolons are optional. A program can start with a
+    single statement, and grow into the tri-modular architecture —
+    <code>.xh</code> logic, <code>.xui</code> interface, <code>.xp0</code>
+    engine — when the project does. Two architectures, intentionally:
+    a gentle on-ramp and a structure that scales.</p>
+    <a class="btn ghost" href="https://xphage-lang.github.io/book">Learn XPhage</a>
+  </div>
+  <pre><code><span class="com">// Closures are ordinary values</span>
+<span class="kw">pulse</span> apply(f: <span class="kw">pulse</span>(int) -&gt; int, x: int) -&gt; int {
+    <span class="kw">return</span> f(x)
+}
+
+<span class="kw">pulse</span> make_adder(n: int) -&gt; <span class="kw">pulse</span>(int) -&gt; int {
+    <span class="kw">return</span> |x: int| x + n
+}
+
+<span class="kw">pulse</span> main() {
+    atom double_it = |x: int| x * 2
+    beam double_it(21)          <span class="com">// 42</span>
+    beam apply(double_it, 10)   <span class="com">// 20</span>
+    atom add5 = make_adder(5)
+    beam add5(37)               <span class="com">// 42</span>
+}</code></pre>
+</div></div></section>
+
+<section><div class="wrap">
+  <h2>An ecosystem, not just a compiler</h2>
+  <p class="lead">Everything around the language is built to the same
+  standard — and the package registry is decentralised by design:
+  packages live in their own repositories on any git host, pinned by
+  commit and checksum, signed with Ed25519.</p>
+  <div class="grid">
+    <div class="card"><h3>xforge</h3>
+      <p>The toolchain manager. One command installs the compiler and
+      XPM, switches versions per project, and keeps everything current.</p>
+      <a class="more" href="https://github.com/xphage-lang/xforge">xforge on GitHub →</a></div>
+    <div class="card"><h3>XPM</h3>
+      <p>The package manager: Cargo-style <code>new</code>, <code>build</code>,
+      <code>add</code> and signed <code>publish</code>, with lockfiles that pin
+      exact commits and SHA-256 checksums.</p>
+      <a class="more" href="https://github.com/xphage-lang/XPM">XPM on GitHub →</a></div>
+    <div class="card"><h3>Spore</h3>
+      <p>The decentralised registry. No central server holds your code —
+      the index pins and verifies, your repository hosts.</p>
+      <a class="more" href="https://xphage-lang.github.io/Spore">Browse packages →</a></div>
+    <div class="card"><h3>GitHub Action</h3>
+      <p><code>uses: xphage-lang/setup-xphage@v1</code> installs the
+      toolchain in CI with caching, on Linux, macOS and Windows.</p>
+      <a class="more" href="https://github.com/xphage-lang/setup-xphage">setup-xphage →</a></div>
+    <div class="card"><h3>The Book</h3>
+      <p>The official guide, always tracking the current compiler, with
+      every example verified.</p>
+      <a class="more" href="https://xphage-lang.github.io/book">Read the Book →</a></div>
+    <div class="card"><h3>Docker</h3>
+      <p><code>docker run aeoncorex/xphage</code> — amd64 and arm64,
+      updated with every release.</p>
+      <a class="more" href="https://hub.docker.com/r/aeoncorex/xphage">Docker Hub →</a></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Get started in one command</h2>
+  <p class="lead">xforge installs the compiler and XPM together,
+  checksum-verified from official releases.</p>
+  <pre><code>curl -sSf https://raw.githubusercontent.com/xphage-lang/xforge/main/scripts/install.sh | sh</code></pre>
+  <p style="margin-top:18px"><a class="btn" href="install.html">All install options</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h4>Learn</h4><ul>
+      <li><a href="https://xphage-lang.github.io/book">The XPhage Book</a></li>
+      <li><a href="install.html">Install</a></li>
+      <li><a href="blog/">Blog</a></li></ul></div>
+    <div><h4>Ecosystem</h4><ul>
+      <li><a href="https://xphage-lang.github.io/Spore">Spore registry</a></li>
+      <li><a href="https://github.com/xphage-lang/XPM">XPM</a></li>
+      <li><a href="https://github.com/xphage-lang/xforge">xforge</a></li>
+      <li><a href="https://github.com/xphage-lang/setup-xphage">GitHub Action</a></li></ul></div>
+    <div><h4>Project</h4><ul>
+      <li><a href="https://github.com/xphage-lang/XPhage">GitHub</a></li>
+      <li><a href="https://github.com/xphage-lang/XPhage/releases">Releases</a></li>
+      <li><a href="https://hub.docker.com/r/aeoncorex/xphage">Docker</a></li>
+      <li><a href="mailto:aeoncorexbd@gmail.com">Contact</a></li></ul></div>
+  </div>
+  <p>XPhage is an official project of AeonCoreX, created by Nahid Hasan
+  (cybernahid-dev) in Bangladesh. Compiler and tools are AGPL-3.0;
+  the runtime and standard library carry a linking exception so your
+  programs stay yours.</p>
+</div></footer>
+</body>
+</html>
