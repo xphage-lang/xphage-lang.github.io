@@ -6,33 +6,32 @@ hosted free on GitHub Pages, with no server to maintain.
 
 ## Structure
 
-- `index.html` — home page
-- `install.html` — installation for every platform
-- `blog/*.md` — blog posts in Markdown (front matter: `title`,
-  `date`, `author`); rendered to HTML at deploy time
-- `assets/` — brand stylesheet and logo
-- `scripts/build_blog.py` — assembles `_site/` for deployment
+- `src/pages/` — home, install and blog pages (Astro)
+- `src/content/blog/*.md` — blog posts in Markdown (front matter:
+  `title`, `date`, `author`)
+- `src/layouts/Base.astro` — shared header and footer
+- `src/styles/global.css` — brand stylesheet
+- `public/` — logo and self-hosted Fira Sans / Fira Mono fonts
+  (the same typefaces as the Spore registry)
 
 ## Writing a blog post
 
-Add `blog/YYYY-MM-DD-slug.md` with front matter, push to `main`,
-and the Pages workflow publishes it. No build tools to install
-locally; to preview, run:
+Add `src/content/blog/YYYY-MM-DD-slug.md` with front matter, push to
+`main`, and the Pages workflow publishes it.
+
+## Developing
 
 ```sh
-pip install markdown
-python3 scripts/build_blog.py
-python3 -m http.server -d _site
+npm install
+npm run dev
 ```
 
 ## Tech
 
-Hand-written HTML/CSS (no framework, no JavaScript build step) with
-self-hosted Fira Sans / Fira Mono fonts — the same typefaces as the
-Spore registry. Blog posts are Markdown rendered by a small Python
-script (`scripts/build_blog.py`, using the `markdown` package) in the
-GitHub Pages workflow. Hosting is GitHub Pages: free, static, no
-server to maintain.
+[Astro](https://astro.build) static site — no client framework, the
+only JavaScript is the mobile menu, install tabs and copy buttons.
+Self-hosted Fira Sans / Fira Mono fonts, preloaded. Hosting is
+GitHub Pages: free, static, no server to maintain.
 
 ## License
 
