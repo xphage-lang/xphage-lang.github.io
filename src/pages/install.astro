@@ -1,0 +1,101 @@
+---
+import Base from "../layouts/Base.astro";
+
+const panes = [
+  { id: "unix", label: "Linux / macOS", code: "curl -sSf https://raw.githubusercontent.com/xphage-lang/xforge/main/scripts/install.sh | sh" },
+  { id: "windows", label: "Windows", code: "irm https://raw.githubusercontent.com/xphage-lang/xforge/main/scripts/install.ps1 | iex" },
+  { id: "docker", label: "Docker", code: "docker run --rm -it aeoncorex/xphage xphage --version" },
+  { id: "ci", label: "GitHub Actions", code: "- uses: xphage-lang/setup-xphage@v1" },
+];
+
+const platforms = [
+  { name: "Linux", desc: "x86_64 and ARM64 release archives." },
+  { name: "macOS", desc: "arm64 (Apple Silicon). Intel Macs are no longer supported: GitHub and Apple have retired the platform, and the extra build cost is not sustainable." },
+  { name: "Windows", desc: "x86_64 and ARM64. The final link needs the MSYS2 g++ toolchain." },
+  { name: "Android", desc: "Cross-compilation is proven in CI; prebuilt archives are not published yet." },
+];
+---
+
+<Base
+  title="Install XPhage"
+  description="Install the XPhage compiler, XPM and xforge on Linux, macOS and Windows."
+  current="install"
+>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">Install</p>
+      <h1>Install XPhage</h1>
+      <p class="lead">
+        The recommended way is <strong>xforge</strong>, the toolchain manager: one
+        command installs the compiler and <strong>XPM</strong>, the package
+        manager, checksum-verified from official GitHub releases.
+      </p>
+    </div>
+
+    <section style="padding-top:40px">
+      <div class="tabs" role="tablist" aria-label="Install method">
+        {panes.map((p, i) => (
+          <button class:list={["tab", { active: i === 0 }]} data-pane={p.id} role="tab" aria-selected={i === 0 ? "true" : "false"}>{p.label}</button>
+        ))}
+      </div>
+      {panes.map((p, i) => (
+        <div class:list={["tabpane", { active: i === 0 }]} id={`pane-${p.id}`} role="tabpanel">
+          <div class="cmd">
+            <span class="prompt">$</span>
+            <code id={`cmd-${p.id}`}>{p.code}</code>
+            <button type="button" data-copy={`cmd-${p.id}`}>Copy</button>
+          </div>
+        </div>
+      ))}
+
+      <h2 class="sub">Verify the installation</h2>
+      <pre class="block"><code>xphage --version
+xpm --version
+xforge version</code></pre>
+
+      <h2 class="sub">Your first program</h2>
+      <pre class="block"><code>beam "Hello, world!"</code></pre>
+      <p class="note">
+        Save it as <code>hello.xp</code> and run <code>xphage run hello.xp</code>.
+        Then continue with
+        <a href="https://xphage-lang.github.io/book">The XPhage Book</a>.
+      </p>
+
+      <h2 class="sub">Supported platforms</h2>
+      <div class="plat">
+        {platforms.map((p) => (
+          <div><h3>{p.name}</h3><p>{p.desc}</p></div>
+        ))}
+      </div>
+      <p class="note">
+        Prefer a manual download? Every release archive and its SHA-256 sums are
+        on the <a href="https://github.com/xphage-lang/XPhage/releases">releases page</a>.
+        Compiling programs also needs a system C++ compiler for the final link.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((x) => {
+          x.classList.remove("active");
+          x.setAttribute("aria-selected", "false");
+        });
+        document.querySelectorAll(".tabpane").forEach((x) => x.classList.remove("active"));
+        t.classList.add("active");
+        t.setAttribute("aria-selected", "true");
+        document.getElementById("pane-" + t.dataset.pane)?.classList.add("active");
+      });
+    });
+    document.querySelectorAll("[data-copy]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        const el = document.getElementById(b.dataset.copy);
+        if (!el) return;
+        await navigator.clipboard.writeText(el.textContent.trim());
+        b.textContent = "Copied";
+        setTimeout(() => (b.textContent = "Copy"), 1600);
+      });
+    });
+  </script>
+</Base>
