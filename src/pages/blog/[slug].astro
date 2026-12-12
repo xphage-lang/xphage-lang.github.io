@@ -1,24 +1,119 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { posts } from "../../lib/posts";
+import { categorySlug, formatDate, posts } from "../../lib/posts";
 
 export function getStaticPaths() {
-  return posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+  return posts.map((p, i) => ({
+    params: { slug: p.slug },
+    props: {
+      post: p,
+      newer: posts[i - 1] ?? null,
+      older: posts[i + 1] ?? null,
+    },
+  }));
 }
 
-const { post } = Astro.props;
+const { post, newer, older } = Astro.props;
 const { Content } = post;
+const showToc = post.headings.length >= 3;
 ---
 
-<Base title={`${post.title} — XPhage Blog`} description={post.title} current="blog">
+<Base
+  title={`${post.title} — XPhage Blog`}
+  description={post.excerpt}
+  current="blog"
+  ogType="article"
+  publishedTime={post.date}
+  author={post.author}
+  tags={post.tags}
+>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
   <div class="wrap">
-    <section>
-      <article class="post">
-        <a class="backlink" href="/blog/">&lt;- All posts</a>
-        <h1>{post.title}</h1>
-        <p class="meta">{post.date} · {post.author}</p>
-        <Content />
-      </article>
+    <section class="article-section">
+      <div class:list={["article-layout", { "has-toc": showToc }]}>
+        <article class="post">
+          <a class="backlink" href="/blog/">&lt;- All articles</a>
+          <p class="card-meta article-meta-top">
+            <a class="cat" href={`/blog/category/${categorySlug(post.category)}/`}>{post.category}</a>
+          </p>
+          <h1>{post.title}</h1>
+          <p class="meta">
+            <span>{post.author}</span>
+            <span aria-hidden="true">·</span>
+            <time datetime={post.date}>{formatDate(post.date)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{post.readingMinutes} min read</span>
+          </p>
+          {post.cover && <img class="article-cover" src={post.cover} alt="" />}
+          {showToc && (
+            <details class="toc-mobile">
+              <summary>Contents</summary>
+              <ol>
+                {post.headings.map((h) => (
+                  <li class:list={[{ sub: h.depth === 3 }]}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
+          <div class="post-body">
+            <Content />
+          </div>
+          {post.tags.length > 0 && (
+            <p class="tag-row">
+              {post.tags.map((t) => <span class="tag">#{t}</span>)}
+            </p>
+          )}
+          {(newer || older) && (
+            <nav class="prev-next" aria-label="More articles">
+              {older ? (
+                <a href={`/blog/${older.slug}/`}>
+                  <span class="pn-label">&lt;- Older</span>
+                  <span class="pn-title">{older.title}</span>
+                </a>
+              ) : <span />}
+              {newer && (
+                <a class="pn-newer" href={`/blog/${newer.slug}/`}>
+                  <span class="pn-label">Newer -&gt;</span>
+                  <span class="pn-title">{newer.title}</span>
+                </a>
+              )}
+            </nav>
+          )}
+        </article>
+
+        {showToc && (
+          <aside class="toc" aria-label="Table of contents">
+            <p class="eyebrow">Contents</p>
+            <ol>
+              {post.headings.map((h) => (
+                <li class:list={[{ sub: h.depth === 3 }]}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        )}
+      </div>
     </section>
   </div>
+
+  <script>
+    const bar = document.getElementById("progress-bar");
+    const article = document.querySelector(".post");
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      if (!bar || !article) return;
+      const r = article.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      const done = Math.min(Math.max(-r.top, 0), Math.max(total, 1));
+      bar.style.transform = `scaleX(${total > 0 ? done / total : 1})`;
+    };
+    addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  </script>
 </Base>
