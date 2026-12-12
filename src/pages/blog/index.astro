@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import { posts } from "../../lib/posts";
+---
+
+<Base
+  title="XPhage Blog"
+  description="Release announcements and project news from the XPhage programming language."
+  current="blog"
+>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">Blog</p>
+      <h1>XPhage Blog</h1>
+      <p class="lead">Release announcements and project news.</p>
+    </div>
+    <section style="padding-top:8px">
+      <div class="post-list">
+        {posts.map((p) => (
+          <a href={`/blog/${p.slug}/`}>
+            <time datetime={p.date}>{p.date}</time>
+            <span class="t">{p.title}</span>
+            <span class="arrow" aria-hidden="true">-&gt;</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
