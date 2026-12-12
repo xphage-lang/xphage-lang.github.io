@@ -61,7 +61,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px
 .hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
 .hero h1{font-size:clamp(2.5rem,5.4vw,4rem);font-weight:700;margin:20px 0 22px}
 .hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .tag{font-size:1.22rem;line-height:1.55;color:var(--body);max-width:34em}
+.hero .lede{font-family:var(--sans);font-size:1.22rem;line-height:1.55;color:var(--body);max-width:34em}
 .hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 .hero .version{margin-top:26px;font-family:var(--mono);font-size:.88rem;color:var(--muted)}
 .hero .version a{color:var(--body)}
@@ -256,7 +256,7 @@ footer .bottom nav{display:flex;gap:22px}
 .post-body th{color:var(--text);background:var(--bg2)}
 .post-body pre code{background:none;border:none;padding:0;color:inherit}
 .tag-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
-.tag{font-family:var(--mono);font-size:.82rem;color:var(--muted);border:1px solid var(--line-soft);border-radius:999px;padding:5px 13px}
+.tag-row .tag{font-family:var(--mono);font-size:.82rem;color:var(--muted);border:1px solid var(--line-soft);border-radius:999px;padding:5px 13px}
 .prev-next{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line-soft)}
 .prev-next a{display:flex;flex-direction:column;gap:6px}
 .prev-next a:hover{text-decoration:none}
