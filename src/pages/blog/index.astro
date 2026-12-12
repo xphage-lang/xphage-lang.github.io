@@ -1,29 +1,46 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { posts } from "../../lib/posts";
+import PostCard from "../../components/PostCard.astro";
+import { activeCategories, categorySlug, posts } from "../../lib/posts";
+
+const [featured, ...rest] = posts;
 ---
 
 <Base
   title="XPhage Blog"
-  description="Release announcements and project news from the XPhage programming language."
+  description="Engineering updates, release announcements, technical articles and ecosystem developments from the XPhage programming language."
   current="blog"
 >
   <div class="wrap">
-    <div class="page-head">
+    <div class="page-head blog-head">
       <p class="eyebrow">Blog</p>
       <h1>XPhage Blog</h1>
-      <p class="lead">Release announcements and project news.</p>
+      <p class="lead">
+        Engineering updates, release announcements, technical articles and
+        ecosystem developments from the XPhage programming language project.
+      </p>
+      {activeCategories.length > 1 && (
+        <nav class="cat-nav" aria-label="Blog categories">
+          <a href="/blog/" aria-current="page">All</a>
+          {activeCategories.map((c) => (
+            <a href={`/blog/category/${categorySlug(c)}/`}>{c}</a>
+          ))}
+        </nav>
+      )}
     </div>
-    <section style="padding-top:8px">
-      <div class="post-list">
-        {posts.map((p) => (
-          <a href={`/blog/${p.slug}/`}>
-            <time datetime={p.date}>{p.date}</time>
-            <span class="t">{p.title}</span>
-            <span class="arrow" aria-hidden="true">-&gt;</span>
-          </a>
-        ))}
-      </div>
+
+    <section class="blog-section" aria-label="Latest article">
+      <p class="eyebrow section-label">Latest</p>
+      <PostCard post={featured} featured />
     </section>
+
+    {rest.length > 0 && (
+      <section class="blog-section" aria-label="More articles">
+        <p class="eyebrow section-label">More articles</p>
+        <div class="post-grid">
+          {rest.map((p) => <PostCard post={p} />)}
+        </div>
+      </section>
+    )}
   </div>
 </Base>
