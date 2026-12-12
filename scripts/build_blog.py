@@ -42,10 +42,33 @@ HEADER = """<!DOCTYPE html>
 
 FOOTER = """</div></section></main>
 <footer><div class="wrap">
-  <p>XPhage is an official project of AeonCoreX ·
-  <a href="https://github.com/xphage-lang/XPhage">GitHub</a> ·
-  <a href="https://xphage-lang.github.io/book">Book</a> ·
-  <a href="https://xphage-lang.github.io/Spore">Spore</a></p>
+  <div class="cols">
+    <div>
+      <a class="brand" href="{prefix}"><img src="{prefix}assets/logo.svg" alt="XPhage logo">XPhage</a>
+      <p class="tagline">From Silicon to the Stars.</p>
+      <p class="about">A programming language for reliable, efficient software — native performance and memory safety with a deliberately medium learning curve. An official project of AeonCoreX, created by Nahid Hasan (cybernahid-dev) in Bangladesh.</p>
+    </div>
+    <div><h4>Learn</h4><ul>
+      <li><a href="{prefix}install.html">Install</a></li>
+      <li><a href="https://xphage-lang.github.io/book">The XPhage Book</a></li>
+      <li><a href="{prefix}blog/">Blog</a></li>
+      <li><a href="https://github.com/xphage-lang/XPhage/releases">Releases</a></li></ul></div>
+    <div><h4>Ecosystem</h4><ul>
+      <li><a href="https://xphage-lang.github.io/Spore">Spore registry</a></li>
+      <li><a href="https://github.com/xphage-lang/XPM">XPM</a></li>
+      <li><a href="https://github.com/xphage-lang/xforge">xforge</a></li>
+      <li><a href="https://github.com/xphage-lang/setup-xphage">GitHub Action</a></li></ul></div>
+    <div><h4>Project</h4><ul>
+      <li><a href="https://github.com/xphage-lang/XPhage">GitHub</a></li>
+      <li><a href="https://hub.docker.com/r/aeoncorex/xphage">Docker</a></li>
+      <li><a href="https://github.com/xphage-lang/XPhage/blob/main/CONTRIBUTING.md">Contributing</a></li>
+      <li><a href="mailto:aeoncorexbd@gmail.com">aeoncorexbd@gmail.com</a></li></ul></div>
+  </div>
+  <div class="bottom">
+    <span>© 2026 AeonCoreX · Compiler and tools AGPL-3.0; runtime and standard library carry a linking exception, so your programs stay yours.</span>
+    <span class="spacer"></span>
+    <span><a href="https://github.com/xphage-lang/XPhage">GitHub</a><a href="{prefix}blog/">Blog</a><a href="mailto:aeoncorexbd@gmail.com">Contact</a></span>
+  </div>
 </div></footer>
 </body>
 </html>
@@ -87,7 +110,7 @@ def main():
         page += '<article class="post">\n'
         page += f"<h1>{html.escape(title)}</h1>\n"
         page += f'<p class="meta">{html.escape(date)} · {html.escape(author)}</p>\n'
-        page += rendered + "\n</article>\n" + FOOTER
+        page += rendered + "\n</article>\n" + FOOTER.format(prefix="../")
         (blog_out / f"{slug}.html").write_text(page, encoding="utf-8")
         posts.append((date, title, slug, author))
 
@@ -101,7 +124,7 @@ def main():
             f"{html.escape(title)}</a></h3>"
             f"<p>{html.escape(date)} · {html.escape(author)}</p></div>\n"
         )
-    index += "</div>\n" + FOOTER
+    index += "</div>\n" + FOOTER.format(prefix="../")
     (blog_out / "index.html").write_text(index, encoding="utf-8")
     print(f"built {len(posts)} post(s) into {SITE}")
 
