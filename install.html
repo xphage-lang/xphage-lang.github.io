@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install XPhage</title>
+<meta name="description" content="Install the XPhage compiler, XPM and xforge on Linux, macOS and Windows.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="brand" href="./"><img src="assets/logo.svg" alt="XPhage logo">XPhage</a>
+  <a href="install.html">Install</a>
+  <a href="https://xphage-lang.github.io/book">Learn</a>
+  <a href="https://xphage-lang.github.io/Spore">Packages</a>
+  <a href="blog/">Blog</a>
+  <span class="spacer"></span>
+  <a href="https://github.com/xphage-lang/XPhage">GitHub</a>
+  <a class="btn" href="install.html">Get Started</a>
+</nav></div></header>
+
+<main><section><div class="wrap">
+  <h2>Install XPhage</h2>
+  <p class="lead">The recommended way is <strong>xforge</strong>, the
+  toolchain manager: one command installs the compiler and
+  <strong>XPM</strong>, the package manager, checksum-verified from
+  official GitHub releases.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-pane="unix">Linux / macOS</button>
+    <button class="tab" data-pane="windows">Windows</button>
+    <button class="tab" data-pane="docker">Docker</button>
+    <button class="tab" data-pane="ci">GitHub Actions</button>
+  </div>
+  <div class="tabpane active" id="pane-unix"><pre><code>curl -sSf https://raw.githubusercontent.com/xphage-lang/xforge/main/scripts/install.sh | sh</code></pre></div>
+  <div class="tabpane" id="pane-windows"><pre><code>irm https://raw.githubusercontent.com/xphage-lang/xforge/main/scripts/install.ps1 | iex</code></pre></div>
+  <div class="tabpane" id="pane-docker"><pre><code>docker run --rm -it aeoncorex/xphage xphage --version</code></pre></div>
+  <div class="tabpane" id="pane-ci"><pre><code>- uses: xphage-lang/setup-xphage@v1</code></pre></div>
+
+  <h2 style="margin-top:48px">Verify the installation</h2>
+  <pre><code>xphage --version
+xpm --version
+xforge version</code></pre>
+
+  <h2 style="margin-top:48px">Your first program</h2>
+  <pre><code>beam "Hello, world!"</code></pre>
+  <p style="margin-top:14px;color:var(--muted)">Save it as
+  <code>hello.xp</code> and run <code>xphage run hello.xp</code>.
+  Then continue with
+  <a href="https://xphage-lang.github.io/book">The XPhage Book</a>.</p>
+
+  <h2 style="margin-top:48px">Supported platforms</h2>
+  <div class="grid">
+    <div class="card"><h3>Linux</h3><p>x86_64 and ARM64 release archives.</p></div>
+    <div class="card"><h3>macOS</h3><p>arm64 (Apple Silicon). Intel Macs are no
+      longer supported: GitHub and Apple have retired the platform, and the
+      extra build cost is not sustainable.</p></div>
+    <div class="card"><h3>Windows</h3><p>x86_64 and ARM64. The final link
+      needs the MSYS2 g++ toolchain.</p></div>
+    <div class="card"><h3>Android</h3><p>Cross-compilation is proven in CI;
+      prebuilt archives are not published yet.</p></div>
+  </div>
+  <p style="margin-top:22px;color:var(--muted)">Prefer a manual download?
+  Every release archive and its SHA-256 sums are on the
+  <a href="https://github.com/xphage-lang/XPhage/releases">releases page</a>.
+  Compiling programs also needs a system C++ compiler for the final link.</p>
+</div></section></main>
+
+<footer><div class="wrap">
+  <p>XPhage is an official project of AeonCoreX ·
+  <a href="https://github.com/xphage-lang/XPhage">GitHub</a> ·
+  <a href="https://xphage-lang.github.io/book">Book</a> ·
+  <a href="https://xphage-lang.github.io/Spore">Spore</a> ·
+  <a href="mailto:aeoncorexbd@gmail.com">aeoncorexbd@gmail.com</a></p>
+</div></footer>
+<script>
+document.querySelectorAll(".tab").forEach(function (t) {
+  t.addEventListener("click", function () {
+    document.querySelectorAll(".tab").forEach(function (x) { x.classList.remove("active"); });
+    document.querySelectorAll(".tabpane").forEach(function (x) { x.classList.remove("active"); });
+    t.classList.add("active");
+    document.getElementById("pane-" + t.dataset.pane).classList.add("active");
+  });
+});
+</script>
+</body>
+</html>
