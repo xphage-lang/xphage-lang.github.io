@@ -1,0 +1,25 @@
+---
+import { categorySlug, formatDate, type Post } from "../lib/posts";
+
+interface Props { post: Post; featured?: boolean }
+const { post, featured = false } = Astro.props;
+---
+
+<article class:list={["post-card", { featured }]}>
+  {post.cover && <img class="cover" src={post.cover} alt="" loading="lazy" />}
+  <p class="card-meta">
+    <a class="cat" href={`/blog/category/${categorySlug(post.category)}/`}>{post.category}</a>
+    <span aria-hidden="true">·</span>
+    <time datetime={post.date}>{formatDate(post.date)}</time>
+    <span aria-hidden="true">·</span>
+    <span>{post.readingMinutes} min read</span>
+  </p>
+  <h3><a href={`/blog/${post.slug}/`}>{post.title}</a></h3>
+  <p class="excerpt">{post.excerpt}</p>
+  <p class="card-foot">
+    <span class="byline">{post.author}</span>
+    <a class="read" href={`/blog/${post.slug}/`} aria-label={`Read: ${post.title}`}>
+      {featured ? "Read the announcement" : "Read article"} <span aria-hidden="true">-&gt;</span>
+    </a>
+  </p>
+</article>
