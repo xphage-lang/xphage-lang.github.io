@@ -4,7 +4,7 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description: string;
-  current?: "install" | "blog";
+  current?: "home" | "install" | "blog";
   ogType?: "website" | "article";
   publishedTime?: string;
   author?: string;
@@ -13,6 +13,7 @@ interface Props {
 const { title, description, current, ogType = "website", publishedTime, author, tags = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://xphage-lang.github.io");
 const links = [
+  { href: "/", label: "Home", id: "home" },
   { href: "/install/", label: "Install", id: "install" },
   { href: "https://xphage-lang.github.io/book", label: "Learn" },
   { href: "https://xphage-lang.github.io/Spore", label: "Packages" },
