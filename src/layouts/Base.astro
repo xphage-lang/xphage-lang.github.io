@@ -1,0 +1,113 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  current?: "install" | "blog";
+}
+const { title, description, current } = Astro.props;
+const links = [
+  { href: "/install/", label: "Install", id: "install" },
+  { href: "https://xphage-lang.github.io/book", label: "Learn" },
+  { href: "https://xphage-lang.github.io/Spore", label: "Packages" },
+  { href: "/blog/", label: "Blog", id: "blog" },
+  { href: "https://github.com/xphage-lang/XPhage", label: "GitHub" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/fira-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fira-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fira-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav class="nav" aria-label="Main">
+          <a class="brand" href="/"><img src="/logo.svg" alt="" width="32" height="32" />XPhage</a>
+          <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div class="nav-links" id="nav-links">
+            {links.map((l) => (
+              <a href={l.href} aria-current={l.id && l.id === current ? "page" : undefined}>{l.label}</a>
+            ))}
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main><slot /></main>
+
+    <footer>
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <a class="brand" href="/"><img src="/logo.svg" alt="" width="36" height="36" />XPhage</a>
+            <p class="tagline">From Silicon to the Stars.</p>
+            <p class="about">
+              A programming language for reliable, efficient software — native
+              performance and memory safety with a deliberately medium learning
+              curve. An official project of AeonCoreX, created by Nahid Hasan
+              (cybernahid-dev) in Bangladesh.
+            </p>
+          </div>
+          <div>
+            <h4>Learn</h4>
+            <ul>
+              <li><a href="/install/">Install</a></li>
+              <li><a href="https://xphage-lang.github.io/book">The XPhage Book</a></li>
+              <li><a href="/blog/">Blog</a></li>
+              <li><a href="https://github.com/xphage-lang/XPhage/releases">Releases</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Ecosystem</h4>
+            <ul>
+              <li><a href="https://xphage-lang.github.io/Spore">Spore registry</a></li>
+              <li><a href="https://github.com/xphage-lang/XPM">XPM</a></li>
+              <li><a href="https://github.com/xphage-lang/xforge">xforge</a></li>
+              <li><a href="https://github.com/xphage-lang/setup-xphage">GitHub Action</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Project</h4>
+            <ul>
+              <li><a href="https://github.com/xphage-lang/XPhage">GitHub</a></li>
+              <li><a href="https://hub.docker.com/r/aeoncorex/xphage">Docker</a></li>
+              <li><a href="https://github.com/xphage-lang/XPhage/blob/main/CONTRIBUTING.md">Contributing</a></li>
+              <li><a href="mailto:aeoncorexbd@gmail.com">aeoncorexbd@gmail.com</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="bottom">
+          <span>© 2026 AeonCoreX · Compiler and tools AGPL-3.0; runtime and standard library carry a linking exception, so your programs stay yours.</span>
+          <span class="spacer"></span>
+          <nav aria-label="Footer">
+            <a href="https://github.com/xphage-lang/XPhage">GitHub</a>
+            <a href="/blog/">Blog</a>
+            <a href="mailto:aeoncorexbd@gmail.com">Contact</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById("menu-btn");
+      const links = document.getElementById("nav-links");
+      btn?.addEventListener("click", () => {
+        const open = links?.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(Boolean(open)));
+        btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      });
+    </script>
+  </body>
+</html>
