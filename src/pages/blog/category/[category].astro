@@ -1,0 +1,44 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PostCard from "../../../components/PostCard.astro";
+import { activeCategories, categorySlug, posts } from "../../../lib/posts";
+
+export function getStaticPaths() {
+  return activeCategories.map((c) => ({
+    params: { category: categorySlug(c) },
+    props: { category: c, items: posts.filter((p) => p.category === c) },
+  }));
+}
+
+const { category, items } = Astro.props;
+---
+
+<Base
+  title={`${category} — XPhage Blog`}
+  description={`${category} articles from the XPhage programming language blog.`}
+  current="blog"
+>
+  <div class="wrap">
+    <div class="page-head blog-head">
+      <p class="eyebrow">Blog · {category}</p>
+      <h1>{category}</h1>
+      <p class="lead"><a class="backlink" href="/blog/">&lt;- All articles</a></p>
+      {activeCategories.length > 1 && (
+        <nav class="cat-nav" aria-label="Blog categories">
+          <a href="/blog/">All</a>
+          {activeCategories.map((c) => (
+            <a
+              href={`/blog/category/${categorySlug(c)}/`}
+              aria-current={c === category ? "page" : undefined}
+            >{c}</a>
+          ))}
+        </nav>
+      )}
+    </div>
+    <section class="blog-section" aria-label={`${category} articles`}>
+      <div class="post-grid">
+        {items.map((p) => <PostCard post={p} />)}
+      </div>
+    </section>
+  </div>
+</Base>
