@@ -25,6 +25,15 @@ python3 scripts/build_blog.py
 python3 -m http.server -d _site
 ```
 
+## Tech
+
+Hand-written HTML/CSS (no framework, no JavaScript build step) with
+self-hosted Fira Sans / Fira Mono fonts — the same typefaces as the
+Spore registry. Blog posts are Markdown rendered by a small Python
+script (`scripts/build_blog.py`, using the `markdown` package) in the
+GitHub Pages workflow. Hosting is GitHub Pages: free, static, no
+server to maintain.
+
 ## License
 
 AGPL-3.0, consistent with the rest of the XPhage ecosystem.
