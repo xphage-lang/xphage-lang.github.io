@@ -78,7 +78,7 @@ export const posts: Post[] = Object.entries(modules)
       Content: mod.Content,
     };
   })
-  .sort((a, b) => b.date.localeCompare(a.date));
+  .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
 
 /** Categories that actually have articles — empty ones are never shown. */
 export const activeCategories = CATEGORIES.filter((c) =>
