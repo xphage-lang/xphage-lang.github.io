@@ -9,6 +9,9 @@ export function GET() {
   const urls: { loc: string; lastmod?: string; changefreq: string; priority: string }[] = [
     { loc: `${SITE}/`, lastmod: latest, changefreq: "weekly", priority: "1.0" },
     { loc: `${SITE}/install/`, changefreq: "monthly", priority: "0.9" },
+    { loc: `${SITE}/Spore/`, changefreq: "weekly", priority: "0.9" },
+    { loc: `${SITE}/book/`, changefreq: "weekly", priority: "0.9" },
+    { loc: `${SITE}/xpm-book/`, changefreq: "monthly", priority: "0.8" },
     { loc: `${SITE}/blog/`, lastmod: latest, changefreq: "weekly", priority: "0.9" },
     ...posts.map((p) => ({
       loc: `${SITE}/blog/${p.slug}/`,
