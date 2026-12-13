@@ -12,6 +12,51 @@ interface Props {
 }
 const { title, description, current, ogType = "website", publishedTime, author, tags = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://xphage-lang.github.io");
+// Google Search Console: paste the verification token here when the user
+// provides it (HTML tag method), then redeploy and click Verify.
+const GOOGLE_SITE_VERIFICATION = "";
+const jsonLd =
+  ogType === "article"
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: title,
+        description,
+        url: canonical.href,
+        image: "https://xphage-lang.github.io/og.png",
+        datePublished: publishedTime,
+        author: { "@type": "Person", name: author ?? "Nahid Hasan" },
+        publisher: { "@type": "Organization", name: "AeonCoreX" },
+        keywords: tags.join(", "),
+      }
+    : {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            name: "XPhage",
+            url: "https://xphage-lang.github.io/",
+            description,
+          },
+          {
+            "@type": "Organization",
+            name: "AeonCoreX",
+            url: "https://xphage-lang.github.io/",
+            logo: "https://xphage-lang.github.io/logo.svg",
+            email: "aeoncorexbd@gmail.com",
+            sameAs: ["https://github.com/xphage-lang"],
+          },
+          {
+            "@type": "SoftwareApplication",
+            name: "XPhage",
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "Linux, macOS, Windows",
+            url: "https://xphage-lang.github.io/",
+            downloadUrl: "https://github.com/xphage-lang/XPhage/releases",
+            license: "https://www.gnu.org/licenses/agpl-3.0.html",
+          },
+        ],
+      };
 const links = [
   { href: "/", label: "Home", id: "home" },
   { href: "/install/", label: "Install", id: "install" },
@@ -29,18 +74,27 @@ const links = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    {GOOGLE_SITE_VERIFICATION && (
+      <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />
+    )}
     <meta name="theme-color" content="#0d0d1a" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="canonical" href={canonical} />
     <meta property="og:site_name" content="XPhage" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL("/logo.svg", canonical)} />
+    <meta property="og:image" content="https://xphage-lang.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="XPhage Programming Language — From Silicon to the Stars" />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     {author && <meta property="article:author" content={author} />}
     {tags.map((t) => <meta property="article:tag" content={t} />)}
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://xphage-lang.github.io/og.png" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <link rel="alternate" type="application/rss+xml" title="XPhage Blog" href="/blog/feed.xml" />
