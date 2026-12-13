@@ -1,0 +1,46 @@
+name: IndexNow ping
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/content/blog/**"
+      - "src/pages/**"
+      - "public/robots.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Wait for Pages deploy, then ping IndexNow
+        env:
+          INDEXNOW_KEY: 534c076b1f6f615deaf55a94ae268ddc
+        run: |
+          # Give GitHub Pages time to publish the new build.
+          sleep 90
+          urls=$(curl -fsSL https://xphage-lang.github.io/sitemap.xml \
+            | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g')
+          echo "Pinging URLs:"
+          echo "$urls"
+          payload=$(printf '%s\n' "$urls" | python3 -c '
+          import json, os, sys
+          key = os.environ["INDEXNOW_KEY"]
+          urls = [line.strip() for line in sys.stdin if line.strip()]
+          print(json.dumps({
+              "host": "xphage-lang.github.io",
+              "key": key,
+              "keyLocation": f"https://xphage-lang.github.io/{key}.txt",
+              "urlList": urls,
+          }))')
+          code=$(curl -sS -o /tmp/indexnow-response.txt -w '%{http_code}' \
+            -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "$payload")
+          echo "IndexNow response: $code"
+          cat /tmp/indexnow-response.txt || true
+          # 200 = accepted, 202 = accepted, key validation pending.
+          test "$code" = "200" -o "$code" = "202"
